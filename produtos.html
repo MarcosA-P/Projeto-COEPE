@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nossos Produtos</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+  <header>
+    <div class="logo">SUA LOJA DE ROUPAS</div>
+    <button class="menu-toggle" aria-label="Abrir menu"><i class="fas fa-bars"></i></button>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="quemsomos.html">Quem Somos</a></li>
+        <li><a href="produtos.html" class="active">Produtos</a></li>
+        <li><a href="comentarios.html">Comentários</a></li>
+        <li><a href="contato.html">Contato</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section id="produtos">
+      <h2>Nossos Produtos</h2>
+      <div class="cards">
+
+        <div class="card">
+          <img src="imagens/categoria-masculina.webp" alt="Moda Masculina" />
+          <h3>Moda Masculina</h3>
+          <p class="descricao-curta">Estilo moderno para todas as ocasiões.</p>
+          <button class="btn ver-mais" onclick="window.location.href='produto.html?categoria=masculina'">Ver produtos</button>
+        </div>
+
+        <div class="card">
+          <img src="imagens/categoria-feminina.webp" alt="Moda Feminina" />
+          <h3>Moda Feminina</h3>
+          <p class="descricao-curta">Conforto e sofisticação em cada detalhe.</p>
+          <button class="btn ver-mais" onclick="window.location.href='produto.html?categoria=feminina'">Ver produtos</button>
+        </div>
+
+        <div class="card">
+          <img src="imagens/acessorios.webp" alt="Acessórios" />
+          <h3>Acessórios</h3>
+          <p class="descricao-curta">Os detalhes fazem toda a diferença.</p>
+          <button class="btn ver-mais" onclick="window.location.href='produto.html?categoria=acessorios'">Ver produtos</button>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 - Sua Loja de Roupas | Todos os direitos reservados.</p>
+    <div class="social-icons">
+      <a href="https://instagram.com/sualoja" target="_blank"><i class="fab fa-instagram"></i></a>
+      <a href="https://facebook.com/sualoja" target="_blank"><i class="fab fa-facebook-f"></i></a>
+      <a href="https://wa.me/5511999999999" target="_blank"><i class="fab fa-whatsapp"></i></a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

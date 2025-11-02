@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Produtos por Categoria</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+  <header>
+    <div class="logo">SUA LOJA DE ROUPAS</div>
+    <button class="menu-toggle" aria-label="Abrir menu"><i class="fas fa-bars"></i></button>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="quemsomos.html">Quem Somos</a></li>
+        <li><a href="produtos.html">Produtos</a></li>
+        <li><a href="comentarios.html">Comentários</a></li>
+        <li><a href="contato.html">Contato</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section id="produto-detalhe">
+      <button class="voltar-categoria" onclick="window.location.href='produtos.html'">← Voltar</button>
+      <h2 id="titulo-categoria">Produtos</h2>
+      <div class="produto-container" id="lista-produtos"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 - Sua Loja de Roupas | Todos os direitos reservados.</p>
+    <div class="social-icons">
+      <a href="https://instagram.com/sualoja" target="_blank"><i class="fab fa-instagram"></i></a>
+      <a href="https://facebook.com/sualoja" target="_blank"><i class="fab fa-facebook-f"></i></a>
+      <a href="https://wa.me/5511999999999" target="_blank"><i class="fab fa-whatsapp"></i></a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    const produtos = {
+      masculina: [
+        { nome: "Camisa Social Slim", descricao: "Corte moderno e tecido leve." },
+        { nome: "Bermuda Casual", descricao: "Ideal para o dia a dia." },
+        { nome: "Jaqueta Masculina", descricao: "Estilo urbano com toque retrô." },
+        { nome: "Camiseta Básica", descricao: "Confortável e versátil." }
+      ],
+      feminina: [
+        { nome: "Vestido Floral", descricao: "Elegância para todas as ocasiões." },
+        { nome: "Blusa Canelada", descricao: "Conforto e estilo." },
+        { nome: "Saia Plissada", descricao: "Leveza e movimento." },
+        { nome: "Top Cropped", descricao: "Moderno e despojado." }
+      ],
+      acessorios: [
+        { nome: "Bolsa Transversal", descricao: "Compacta e elegante." },
+        { nome: "Óculos de Sol", descricao: "Proteção e estilo." },
+        { nome: "Relógio Casual", descricao: "Design minimalista." },
+        { nome: "Cinto de Couro", descricao: "Acabamento sofisticado." }
+      ]
+    };
+
+    const params = new URLSearchParams(window.location.search);
+    const categoria = params.get("categoria");
+    const titulo = document.getElementById("titulo-categoria");
+    const lista = document.getElementById("lista-produtos");
+
+    if (produtos[categoria]) {
+      titulo.textContent = "Moda " + categoria.charAt(0).toUpperCase() + categoria.slice(1);
+
+      produtos[categoria].forEach(prod => {
+        let nomeArquivo;
+
+        switch (prod.nome) {
+          case "Camisa Social Slim": nomeArquivo = "camisa-slim.webp"; break;
+          case "Bermuda Casual": nomeArquivo = "short-casual.webp"; break;
+          case "Camiseta Básica": nomeArquivo = "camisa-basica.webp"; break;
+          case "Cinto de Couro": nomeArquivo = "cinto-de-couro.webp"; break;
+          case "Óculos de Sol": nomeArquivo = "oculos-de-sol.webp"; break;
+          default: nomeArquivo = prod.nome.toLowerCase().replace(/\s+/g, "-") + ".webp";
+        }
+
+        const div = document.createElement("div");
+        div.className = "info";
+        div.innerHTML = `
+          <h3>${prod.nome}</h3>
+          <img src="imagens/${nomeArquivo}" alt="${prod.nome}">
+          <p class="descricao-curta">${prod.descricao}</p>
+          <p class="descricao-completa" style="display:none;">Descrição completa de ${prod.nome}. Aqui você pode incluir mais detalhes sobre o produto, como composição, cuidados, estilo recomendado, etc.</p>
+          <ul class="ficha">
+            <li>Material: Tecido Premium</li>
+            <li>Tamanhos: P, M, G</li>
+            <li>Cores: Diversas</li>
+          </ul>
+          <button class="btn ver-mais">Ver mais</button>
+        `;
+        lista.appendChild(div);
+      });
+    } else {
+      titulo.textContent = "Categoria não encontrada.";
+    }
+  </script>
+
+  <script>
+    document.addEventListener("click", function (e) {
+      if (e.target.classList.contains("ver-mais")) {
+        const card = e.target.closest(".info");
+        const curta = card.querySelector(".descricao-curta");
+        const completa = card.querySelector(".descricao-completa");
+
+        const expandido = card.classList.toggle("expandido");
+        if (expandido) {
+          completa.style.display = "block";
+          curta.style.display = "none";
+          e.target.textContent = "Ver menos";
+        } else {
+          completa.style.display = "none";
+          curta.style.display = "block";
+          e.target.textContent = "Ver mais";
+        }
+      }
+    });
+  </script>
+</body>
+</html>

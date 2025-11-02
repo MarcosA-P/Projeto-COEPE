@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Comentários</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+  <header>
+    <div class="logo">SUA LOJA DE ROUPAS</div>
+    <button class="menu-toggle" aria-label="Abrir menu"><i class="fas fa-bars"></i></button>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="quemsomos.html">Quem Somos</a></li>
+        <li><a href="produtos.html">Produtos</a></li>
+        <li><a href="comentarios.html" class="active">Comentários</a></li>
+        <li><a href="contato.html">Contato</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section>
+      <h2>O que nossos clientes dizem</h2>
+
+      <div class="comentarios-container" id="comentarios">
+        <!-- Comentários fixos -->
+        <div class="comentario-card">
+          <p class="comentario-text">“Peças de excelente qualidade e atendimento impecável. Sempre recomendo!”</p>
+          <div class="comentario-info">
+            <span class="cliente-nome">Ana Luiza</span>
+            <span class="avaliacao">★★★★★</span>
+          </div>
+        </div>
+        <div class="comentario-card">
+          <p class="comentario-text">“A loja possui um ambiente acolhedor e produtos que realmente surpreendem.”</p>
+          <div class="comentario-info">
+            <span class="cliente-nome">Ricardo Santos</span>
+            <span class="avaliacao">★★★★☆</span>
+          </div>
+        </div>
+        <div class="comentario-card">
+          <p class="comentario-text">“Entrega rápida, peças lindas e ótimo atendimento. Voltarei a comprar!”</p>
+          <div class="comentario-info">
+            <span class="cliente-nome">Juliana M.</span>
+            <span class="avaliacao">★★★★★</span>
+          </div>
+        </div>
+      </div>
+
+      <h3 style="margin-top: 50px;">Deixe seu comentário</h3>
+      <form id="form-comentario">
+        <input type="text" id="nome" placeholder="Seu nome" required />
+        <select id="avaliacao" required>
+          <option value="">Sua avaliação</option>
+          <option value="★★★★★">★★★★★</option>
+          <option value="★★★★☆">★★★★☆</option>
+          <option value="★★★☆☆">★★★☆☆</option>
+          <option value="★★☆☆☆">★★☆☆☆</option>
+          <option value="★☆☆☆☆">★☆☆☆☆</option>
+        </select>
+        <textarea id="mensagem" rows="4" placeholder="Seu comentário" required></textarea>
+        <button type="submit">Enviar Comentário</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 - Sua Loja de Roupas | Todos os direitos reservados.</p>
+    <div class="social-icons">
+      <a href="https://instagram.com/sualoja" target="_blank"><i class="fab fa-instagram"></i></a>
+      <a href="https://facebook.com/sualoja" target="_blank"><i class="fab fa-facebook-f"></i></a>
+      <a href="https://wa.me/5511999999999" target="_blank"><i class="fab fa-whatsapp"></i></a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    const form = document.getElementById('form-comentario');
+    const container = document.getElementById('comentarios');
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      const nome = document.getElementById('nome').value.trim();
+      const avaliacao = document.getElementById('avaliacao').value;
+      const mensagem = document.getElementById('mensagem').value.trim();
+
+      if (nome && avaliacao && mensagem) {
+        const card = document.createElement('div');
+        card.className = 'comentario-card';
+        card.innerHTML = `
+          <p class="comentario-text">“${mensagem}”</p>
+          <div class="comentario-info">
+            <span class="cliente-nome">${nome}</span>
+            <span class="avaliacao">${avaliacao}</span>
+          </div>
+        `;
+        container.prepend(card);
+        form.reset();
+        alert("Comentário enviado com sucesso!");
+      }
+    });
+  </script>
+</body>
+</html>
